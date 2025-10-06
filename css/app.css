@@ -1,2 +1,9 @@
 .mainBg{background-color: #0fc90f;}
 .mainLogo{width: 220px;}
+
+#info-aprendiz{
+    margin-top: 20px;
+    background-color: rgb(239 237 234);
+    padding: 20px;
+    border-radius: 15px;
+}

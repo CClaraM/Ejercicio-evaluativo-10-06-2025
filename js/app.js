@@ -56,16 +56,23 @@ function inicializarEventos() {
         if (fichaSeleccionada) {
             if (fichaSeleccionada!==""){document.querySelector('#oculto').style.display = 'block'; cargarAprendices(fichaSeleccionada)}
             //cargarAprendices(fichaSeleccionada);
-        } else {document.querySelector('#oculto').style.display = 'none';}
+        } else {
+            document.querySelector('#oculto').style.display = 'none';
+            document.querySelector("#info-aprendiz").style.display = 'none';
+            document.querySelector("#tablaAprendices").innerHTML = "";
+        }
     });
 
     document.querySelector('#aprendizSelect').addEventListener('change', (event) => {
         const documento = event.target.value;
         const selectFicha = parseInt(document.querySelector('#fichaSelect').value);
         if (documento) {
-            const myLista = cargarDatos(documento, selectFicha);
-            console.log(myLista);
-        } 
+            document.querySelector("#info-aprendiz").style.display = 'block';
+            cargarDatos(documento, selectFicha);
+        } else {
+            document.querySelector("#info-aprendiz").style.display = 'none';
+            document.querySelector("#tablaAprendices").innerHTML = "";
+        }
     });
 }
 

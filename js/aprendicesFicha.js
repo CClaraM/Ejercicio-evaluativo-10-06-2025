@@ -75,6 +75,17 @@ export async function cargarDatos(documento, selectFicha) {
         const lista = data.filter((a) => String(a['Número de Documento']).trim() === documento);
         //console.log("Tamanio de la lista es ",lista.length);
         //console.log(lista);
+
+        // Graficar sobre etiquetas
+        document.querySelector("#doc_aprendiz").textContent= lista[0]['Número de Documento'];
+        document.querySelector("#nombres_aprendiz").textContent= lista[0].Nombre;
+        document.querySelector("#apellidos_aprendiz").textContent= lista[0].Apellidos;
+        document.querySelector("#estado_aprendiz").textContent= lista[0].Estado;
+
+        // Contador de juicios evaluados
+        let evaluado=0
+        let noEvaluado=0
+
         const tbody = document.querySelector("#tablaAprendices");
         tbody.innerHTML = "";
 
@@ -91,10 +102,14 @@ export async function cargarDatos(documento, selectFicha) {
             // Resaltar si estado = Retiro Voluntario
             if (aprendiz['Juicio de Evaluación'] === "POR EVALUAR") {
                 fila.classList.add("table-danger");
-            }
+                noEvaluado+=1;
+            } else {evaluado+=1}
 
             tbody.appendChild(fila);
         });
+
+        document.querySelector("#juicios_evaluados").textContent= evaluado;
+        document.querySelector("#juicios_por_evaluar").textContent= noEvaluado;
 
     } catch (error) {
         console.error('Error al cargar los Resultados:', error);
